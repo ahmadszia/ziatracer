@@ -1,6 +1,9 @@
 #include <iostream>
+#include <vec3.h>
 using namespace std;
 int main() {
+    vec3 test;
+    cout << test.x() << endl;
     int image_width = 256;
     int image_height = 256;
 
@@ -8,6 +11,7 @@ int main() {
 
     for (int j = 0; j < image_height; j++) {
         for (int i = 0; i < image_width; i++) {
+            //need to setup sthing for debugging
             double r = double(i) / (image_width - 1);
             double g = double(j) / (image_height - 1);
             double b = 0.0;
