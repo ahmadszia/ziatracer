@@ -1,5 +1,6 @@
 #include <iostream>
-#include <vec3.h>
+#include "vec3.h"
+#include "color.h"
 using namespace std;
 int main() {
     vec3 test;
@@ -12,14 +13,11 @@ int main() {
     for (int j = 0; j < image_height; j++) {
         for (int i = 0; i < image_width; i++) {
             //need to setup sthing for debugging
-            double r = double(i) / (image_width - 1);
-            double g = double(j) / (image_height - 1);
-            double b = 0.0;
-            int ir = int(255.999 * r);
-            int ig = int(255.999 * g);
-            int ib = int(255.999 * b);
-
-            cout << ir << ' ' << ig << ' ' << ib << '\n';
+            double rval = double(i) / (image_width - 1);
+            double gval = 0;
+            double bval = double(i) / (image_height - 1);
+            color pixel_color = color(rval, gval, bval);
+            write_color(cout, pixel_color);
         }
     }
 }

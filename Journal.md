@@ -18,3 +18,12 @@ another thing would be optimizing utility functions and knowing when to have par
 
 i probably should use inline functions as this would would be faster than whatever calling the stack does
 # day 2
+## addressing colors
+what would be a neat way to store the colors? 
+our vec3 struct will serve as the swiss army knife and act as a data type that not only stores points, lines but also can store colors. x will store the amount of r, y will store the amount of g, and z the amount of blue.
+### how will we store this? 
+so the vec3 double will store a decimal value between 0 and 1. then map that to values between 0 and 255
+im assuming i will be stuck with outputting a ppm image for the rest of my life
+
+
+how and where do we write this on the screen? let's see
