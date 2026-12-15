@@ -4,7 +4,6 @@
 using namespace std;
 int main() {
     vec3 test;
-    cout << test.x() << endl;
     int image_width = 256;
     int image_height = 256;
 
@@ -15,7 +14,7 @@ int main() {
             //need to setup sthing for debugging
             double rval = double(i) / (image_width - 1);
             double gval = 0;
-            double bval = double(i) / (image_height - 1);
+            double bval = double(j) / (image_height - 1);
             color pixel_color = color(rval, gval, bval);
             write_color(cout, pixel_color);
         }
