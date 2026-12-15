@@ -46,7 +46,47 @@ struct vec3 {
         return std::sqrt(length_squared());
     }
 
-
-
-
 };
+
+
+//overloading the << operator so that whenever I use cout << v, it outputs the vector
+std::ostream& operator<<(std::ostream& out, const vec3& v) {
+    return out << v.e[0] << ' ' << v.e[1] << ' ' << v.e[2];
+}
+
+//overloadin the + operator
+vec3 operator+(vec3 a, vec3 b) {
+    return vec3(a.x() + b.x(), a.y() + b.y(), a.z() + b.z()); 
+}
+vec3 operator-(vec3 a, vec3 b) {
+    return vec3(a.x() - b.x(), a.y() - b.y(), a.z() - b.z()); 
+}
+vec3 operator*(vec3 a, vec3 b) {
+    return vec3(a.e[0] * b.e[0], a.e[1] * b.e[1], a.e[2] * b.e[2]);
+    //element wise product aka hadamard product
+}
+vec3 operator*(int t, vec3 a) {
+    return vec3(a.e[0] * t, a.e[1] * t, a.e[2] * t);
+}
+vec3 operator*(vec3 a, int t) {
+    return t * a; 
+}
+vec3 operator/(vec3 a, int t) {
+    return (1/t) * a; 
+}
+//do we need x / a as well? idk, we will see ig
+
+double dot(vec3 a, vec3 b) {
+    return a.e[0] * b.e[0] + a.e[1] * b.e[1] + a.e[2] * b.e[2];
+}
+vec3 cross(vec3 a, vec3 b) {
+    return vec3(
+        a.e[1] * b.e[2] - a.e[2] * b.e[1],
+        a.e[2] * b.e[0] - a.e[0] * b.e[2],
+        a.e[0] * b.e[1] - a.e[1] * b.e[0]
+    );
+}
+
+vec3 unit_vector(vec3 a) {
+    return a / a.length();
+}
