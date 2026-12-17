@@ -8,11 +8,11 @@ color ray_color(const ray& r) {
     auto unit_direction = unit_vector(r.direction());
     //the unit vector will have a y value between -1 and 1
     //will have to get a vector between 0.0 and 1.0 for all the vectors in the range
-    auto a = 0.5 * (unit_direction + 1.0);
+    auto a = 0.5 * (unit_direction.y() + 1.0); //noting the progress in y axis
     //will be blending from a white to a blue
     auto starting_color = color(1.0, 1.0, 1.0);
     auto ending_color = color(0.0, 0.0, 1.0);
-    return starting_color - a * (ending_color - starting_color);
+    return starting_color + a * (ending_color - starting_color);
 }
 int main() {
     vec3 test;
@@ -37,8 +37,8 @@ int main() {
     //now we need to figure out the spacing
     auto viewport_upper_left = camera_center 
                             - vec3(0, 0, focal_length)
-                            - viewport_u/2
-                            - viewport_v/2;
+                            - viewport_u/2.0
+                            - viewport_v/2.0;
     
     
     

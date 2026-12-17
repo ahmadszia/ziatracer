@@ -34,9 +34,9 @@ struct vec3 {
     }
 
     vec3& operator/=(double t) {
+        e[0] /= t;
         e[1] /= t;
         e[2] /= t;
-        e[3] /= t;
         return *this;
     }
 
@@ -70,11 +70,20 @@ vec3 operator*(vec3 a, vec3 b) {
 vec3 operator*(int t, vec3 a) {
     return vec3(a.e[0] * t, a.e[1] * t, a.e[2] * t);
 }
+vec3 operator*(double t, vec3 a) {
+    return vec3(a.e[0] * t, a.e[1] * t, a.e[2] * t);
+}
 vec3 operator*(vec3 a, int t) {
     return t * a; 
 }
+vec3 operator*(vec3 a, double t) {
+    return t * a; 
+}
 vec3 operator/(vec3 a, int t) {
-    return (1/t) * a; 
+    return (1.0/t) * a; 
+}
+vec3 operator/(vec3 a, double t) {
+    return (1.0/t) * a; 
 }
 //do we need x / a as well? idk, we will see ig
 
