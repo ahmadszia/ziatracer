@@ -4,6 +4,18 @@
 #include "ray.h"
 using namespace std;
 //using a function that given a ray, it will return the color
+
+
+bool hit_sphere(const point3& center, double radius, const ray& r) {
+    auto d = r.direction();
+    auto q = r.origin();
+    auto a = dot(d, d);
+    auto b = 2 * dot(d, q - center);
+    auto c = dot(q - center, q - center) - radius * radius;
+    double determinant = b * b - 4 * a * c;
+    if (determinant < 0) return false;
+    return true;
+}
 color ray_color(const ray& r) {
     auto unit_direction = unit_vector(r.direction());
     //the unit vector will have a y value between -1 and 1
@@ -12,6 +24,7 @@ color ray_color(const ray& r) {
     //will be blending from a white to a blue
     auto starting_color = color(1.0, 1.0, 1.0);
     auto ending_color = color(0.0, 0.0, 1.0);
+    if (hit_sphere(point3(0, 0, -5), 1, r)) return color(1.0, 0.0, 0.0);
     return starting_color + a * (ending_color - starting_color);
 }
 int main() {
