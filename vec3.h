@@ -49,6 +49,7 @@ struct vec3 {
 
 };
 
+using point3 = vec3;
 
 //overloading the << operator so that whenever I use cout << v, it outputs the vector
 std::ostream& operator<<(std::ostream& out, const vec3& v) {
