@@ -6,15 +6,15 @@ using namespace std;
 //using a function that given a ray, it will return the color
 
 
-bool hit_sphere(const point3& center, double radius, const ray& r) {
+double hit_sphere(const point3& center, double radius, const ray& r) {
     auto d = r.direction();
     auto q = r.origin();
     auto a = dot(d, d);
     auto b = 2 * dot(d, q - center);
     auto c = dot(q - center, q - center) - radius * radius;
     double determinant = b * b - 4 * a * c;
-    if (determinant < 0) return false;
-    return true;
+    if (determinant < 0) return -1;
+    return (-b - sqrt(b * b - 4 * a * c)) / (2.0 * a);
 }
 color ray_color(const ray& r) {
     auto unit_direction = unit_vector(r.direction());
@@ -24,8 +24,12 @@ color ray_color(const ray& r) {
     //will be blending from a white to a blue
     auto starting_color = color(1.0, 1.0, 1.0);
     auto ending_color = color(0.0, 0.0, 1.0);
-    if (hit_sphere(point3(0, 0, -5), 1, r)) return color(1.0, 0.0, 0.0);
-    return starting_color + a * (ending_color - starting_color);
+    auto C = point3(0, 0, -5);
+    double t = hit_sphere(C, 1, r);
+    if (t < 0) return starting_color + a * (ending_color - starting_color);
+    auto P = r.at(t);
+    auto N = unit_vector(P - C);
+    return 0.5 * (N + vec3(1.0, 1.0, 1.0));
 }
 int main() {
     vec3 test;
