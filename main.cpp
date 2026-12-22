@@ -5,17 +5,6 @@
 using namespace std;
 //using a function that given a ray, it will return the color
 
-
-double hit_sphere(const point3& center, double radius, const ray& r) {
-    auto d = r.direction();
-    auto q = r.origin();
-    auto a = dot(d, d);
-    auto b = 2 * dot(d, q - center);
-    auto c = dot(q - center, q - center) - radius * radius;
-    double determinant = b * b - 4 * a * c;
-    if (determinant < 0) return -1;
-    return (-b - sqrt(b * b - 4 * a * c)) / (2.0 * a);
-}
 color ray_color(const ray& r) {
     auto unit_direction = unit_vector(r.direction());
     //the unit vector will have a y value between -1 and 1
