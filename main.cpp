@@ -6,7 +6,12 @@
 using namespace std;
 //using a function that given a ray, it will return the color
 
-color ray_color(const ray& r) {
+color ray_color(const ray& r, const hittable_list &world) {
+    hit_record rec;
+
+    if (world.hit(r, 0, infinity, rec)) {
+        return 0.5 * (rec.normal + color(1, 1, 1));
+    }
     auto unit_direction = unit_vector(r.direction());
     //the unit vector will have a y value between -1 and 1
     //will have to get a vector between 0.0 and 1.0 for all the vectors in the range
@@ -14,15 +19,9 @@ color ray_color(const ray& r) {
     //will be blending from a white to a blue
     auto starting_color = color(1.0, 1.0, 1.0);
     auto ending_color = color(0.0, 0.0, 1.0);
-    auto C = point3(0, 0, -5);
-    double t = hit_sphere(C, 1, r);
-    if (t < 0) return starting_color + a * (ending_color - starting_color);
-    auto P = r.at(t);
-    auto N = unit_vector(P - C);
-    return 0.5 * (N + vec3(1.0, 1.0, 1.0));
+    return starting_color + a * (ending_color - starting_color);
 }
 int main() {
-    vec3 test;
     //will be following right handed coordinate system
     //i.e. going away from the viewport results in a more negative value for z
     //aka the +z axis is facing towards me and -z axis is facing towards the viewport
@@ -30,6 +29,11 @@ int main() {
     int image_width = 400;
     int image_height = (double) image_width / aspect_ratio;
 
+    hittable_list world;
+    world.add(make_shared(point3(0, 0, -1), 0.5));
+    world.add(make_shared(point3(0, -100.5, -1), 100));
+
+    //camera stuff
     double viewport_width = 2.0;
     double focal_length = 1.0;
     //recalculate aspect ratio and use that to figure out the viewport height
@@ -63,7 +67,7 @@ int main() {
             auto pixel_center = pixel00_loc + i * pixel_delta_u + j * pixel_delta_v;
             auto ray_direction = pixel_center - camera_center;
             auto r =  ray(camera_center, ray_direction);
-            color pixel_color = ray_color(r);
+            color pixel_color = ray_color(r, world);
             write_color(cout, pixel_color);
         }
     }
