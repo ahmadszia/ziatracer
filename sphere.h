@@ -1,6 +1,4 @@
 #pragma once
-#include "hittable.h"
-#include "vec3.h"
 
 class sphere : public hittable {
     //a sphere needs center, radius

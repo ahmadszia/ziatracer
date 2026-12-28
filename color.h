@@ -1,6 +1,5 @@
 #pragma once
 #include "vec3.h"
-#include <iostream>
 
 using color = vec3;
 //need the code to be slighlty nicer and not stare at vec3 at all times

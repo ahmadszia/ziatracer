@@ -1,7 +1,8 @@
-#include <iostream>
-#include "vec3.h"
-#include "color.h"
-#include "ray.h"
+#include "rt.h"
+
+#include "hittable.h"
+#include "hittable_list.h"
+#include "sphere.h"
 using namespace std;
 //using a function that given a ray, it will return the color
 
