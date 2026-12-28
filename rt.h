@@ -8,6 +8,7 @@
 using std::make_shared;
 using std::shared_ptr;
 using std::cout;
+using std::clog;
 
 
 const double infinity = std::numeric_limits<double>::infinity();
