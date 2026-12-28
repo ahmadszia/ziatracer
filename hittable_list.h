@@ -10,6 +10,7 @@ class hittable_list : public hittable {
         hittable_list(shared_ptr<hittable> obj) {add(obj);}
 
         void clear() {objects.clear();}
+        void add(const shared_ptr<hittable> &x) {objects.push_back(x);}
 
         bool hit(const ray& r, double tmin, double tmax, hit_record &rec) const override {
             hit_record temprec;
@@ -25,4 +26,4 @@ class hittable_list : public hittable {
             }
             return hit_anything;
         }
-}
+};

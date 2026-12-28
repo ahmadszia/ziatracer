@@ -15,6 +15,7 @@ class hit_record {
 
 class hittable {
     //base class
-    virtual ~hittable() = default; //ensuring that the derived class is always referred to
-    virtual bool hit(const ray& r, double tmin, double tmax, hit_record &rec) const = 0; 
+    public:
+        virtual ~hittable() = default; //ensuring that the derived class is always referred to
+        virtual bool hit(const ray& r, double tmin, double tmax, hit_record &rec) const = 0;
 };

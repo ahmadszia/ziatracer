@@ -30,8 +30,8 @@ int main() {
     int image_height = (double) image_width / aspect_ratio;
 
     hittable_list world;
-    world.add(make_shared(point3(0, 0, -1), 0.5));
-    world.add(make_shared(point3(0, -100.5, -1), 100));
+    world.add(make_shared<sphere>(point3(0, 0, -1), 0.5));
+    world.add(make_shared<sphere>(point3(0, -100.5, -1), 100));
 
     //camera stuff
     double viewport_width = 2.0;
