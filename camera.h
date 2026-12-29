@@ -91,8 +91,8 @@ class camera {
                 // double randomness_radius_u = pixel_delta_u.x() / 2.0;
                 // double randomness_radius_v = pixel_delta_v.y() / 2.0;
 
-                double randomness_radius_u = 0.05;
-                double randomness_radius_v = 0.05;
+                double randomness_radius_u = 0.005;
+                double randomness_radius_v = 0.005;
                 //a random pixel in the region
                 
 
