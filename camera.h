@@ -88,11 +88,11 @@ class camera {
         ray generate_ray(int i, int j) {
             //generate a ray in this radius with approximate coord
                 auto pixel_center = pixel00_loc + i * pixel_delta_u + j * pixel_delta_v;
-                // double randomness_radius_u = pixel_delta_u.x() / 2.0;
-                // double randomness_radius_v = pixel_delta_v.y() / 2.0;
+                double randomness_radius_u = pixel_delta_u.x() / 2.0;
+                double randomness_radius_v = pixel_delta_v.y() / 2.0;
 
-                double randomness_radius_u = 0.005;
-                double randomness_radius_v = 0.005;
+                // double randomness_radius_u = 0.005;
+                // double randomness_radius_v = 0.005;
                 //a random pixel in the region
                 
 
