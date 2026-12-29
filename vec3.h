@@ -59,7 +59,7 @@ struct vec3 {
     }
     static inline bool near_zero(vec3 a) {
         auto s = 1e-8;
-        for (int i = 0 i < 3; i++) {
+        for (int i = 0; i < 3; i++) {
             if (std::fabs(a.e[i]) > s) return true;
         }
         return false;

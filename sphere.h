@@ -3,7 +3,7 @@
 class sphere : public hittable {
     //a sphere needs center, radius
     public:
-        sphere(const point3& center, double radius) : center(center), radius(std::fmax(0, radius)) {
+        sphere(const point3& center, double radius, shared_ptr<material> mat) : center(center), radius(std::fmax(0, radius)), mat(mat) {
             //intialize a material pointer
         } 
         //checking if a sphere has been hit
