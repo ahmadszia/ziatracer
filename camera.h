@@ -77,8 +77,10 @@ class camera {
 
             if (world.hit(r, interval(0.001, infinity), rec)) {
                 // vec3 direction = random_on_hemisphere(rec.normal);
-                vec3 direction = rec.normal + random_unit_vector();
-                return 0.5 * ray_color(ray(rec.p, direction), depth - 1, world);
+                ray scattered;
+                color attenuation;
+                rec.mat->scatter(r, rec, attenuation, scattered);
+                return attenuation * ray_color(scattered, depth - 1, world);
             }
             auto unit_direction = unit_vector(r.direction());
             //the unit vector will have a y value between -1 and 1
