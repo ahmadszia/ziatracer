@@ -15,6 +15,9 @@ class lambertian: public material {
         lambertian(const color& albedo) : albedo(albedo) {}
         bool scatter(const ray& ray_in, const hit_record& rec, color& attenuation, ray& scattered) const override{
             auto scatter_direction = rec.normal + random_unit_vector();
+            if (vec3::near_zero(scatter_direction)) {
+                scatter_direction = rec.normal;
+            }
             attenuation = albedo;
             scattered = ray(rec.p, scatter_direction);
             return true;

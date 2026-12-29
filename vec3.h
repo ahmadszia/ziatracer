@@ -57,7 +57,13 @@ struct vec3 {
         for (int i = 0; i < 3; i++) v.e[i] = random_double(min, max);
         return v;
     }
-
+    static inline bool near_zero(vec3 a) {
+        auto s = 1e-8;
+        for (int i = 0 i < 3; i++) {
+            if (std::fabs(a.e[i]) > s) return true;
+        }
+        return false;
+    }
 };
 
 using point3 = vec3;
@@ -125,4 +131,8 @@ inline vec3 random_on_hemisphere(const vec3& normal) {
     vec3 on_unit_sphere = random_unit_vector();
     if (dot(on_unit_sphere, normal) >= 0) return on_unit_sphere;
     else return -on_unit_sphere;
+}
+
+inline vec3 reflect(const vec3& v, const vec3& n) {
+    return v - 2 * dot(v, n) * n;
 }
