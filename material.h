@@ -4,12 +4,22 @@ class material {
     public:
         virtual ~material() = default;
         virtual bool scatter(
-            const ray& r_in, hit_record& rec, color& attenuation, ray& scattered
+            const ray& r_in, const hit_record& rec, color& attenuation, ray& scattered
         ) const {
             return false;
         }
 };
 
 class lambertian: public material {
+    public:
+        lambertian(const color& albedo) : albedo(albedo) {}
+        bool scatter(const ray& ray_in, const hit_record& rec, color& attenuation, ray& scattered) const override{
+            auto scatter_direction = rec.normal + random_unit_vector();
+            attenuation = albedo;
+            scattered = ray(rec.p, scatter_direction);
+            return true;
+        }
+    private:
+        color albedo;
 
-}
+};
