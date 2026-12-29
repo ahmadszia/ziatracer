@@ -12,13 +12,13 @@ class hittable_list : public hittable {
         void clear() {objects.clear();}
         void add(const shared_ptr<hittable> &x) {objects.push_back(x);}
 
-        bool hit(const ray& r, double tmin, double tmax, hit_record &rec) const override {
+        bool hit(const ray& r, interval ray_t, hit_record &rec) const override {
             hit_record temprec;
             bool hit_anything = false;
-            double tval = tmax;
+            double tval = ray_t.max;
 
             for (auto &x: objects) {
-                if (x->hit(r, tmin, tval, temprec)) {
+                if (x->hit(r, interval(ray_t.min, tval), temprec)) {
                     rec = temprec;
                     tval = rec.t; 
                     hit_anything = true;

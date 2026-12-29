@@ -5,7 +5,7 @@ class sphere : public hittable {
     public:
         sphere(const point3& center, double radius) : center(center), radius(std::fmax(0, radius)) {} 
         //checking if a sphere has been hit
-            bool hit(const ray& r, double tmin, double tmax, hit_record& rec) const override {
+            bool hit(const ray& r, interval ray_t, hit_record& rec) const override {
                 /*
                 here, the origin point of the ray is P, and the direction vector of the line is d
                 using the quadratic equation, we are able to derive an equation to figure out
@@ -32,16 +32,16 @@ class sphere : public hittable {
                }
 
                auto sqrtd = std::sqrt(discriminant);
-               auto t = (h - sqrtd) / a;
-               if (t <= tmin || tmax <= t) {
-                   t = (h + sqrtd) / a;
-                   if (t <= tmin || tmax <= t) {
+               auto root = (h - sqrtd) / a;
+               if (!ray_t.surrounds(root)) {
+                   root = (h + sqrtd) / a;
+                   if (!ray_t.surrounds(root)) {
                        return false;
                    }
                }
 
-               rec.t = t;
-               rec.p = r.at(t);
+               rec.t = root;
+               rec.p = r.at(rec.t);
                vec3 outward_normal = (rec.p - center) / radius;
                rec.set_face_normal(r, outward_normal);
                return true;

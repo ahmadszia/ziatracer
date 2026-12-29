@@ -17,3 +17,7 @@ class ray {
         point3 orig;
         vec3 dir;
 };
+
+ray make_ray(const point3& a, const point3& b) {
+    return ray(a, b - a);
+}
