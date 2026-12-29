@@ -29,13 +29,15 @@ class lambertian: public material {
 
 class metal: public material {
     public: 
-        metal(const color& albedo) : albedo(albedo) {}
+        metal(const color& albedo, const double& fuzz) : albedo(albedo), fuzz(fuzz < 1 ? fuzz : 1) {}
         bool scatter(const ray& ray_in, const hit_record& rec, color& attenuation, ray& scattered) const override{
             auto reflection_direction = reflect(ray_in.direction(), rec.normal);
             attenuation = albedo;
-            scattered = ray(rec.p, reflection_direction);
-            return true;
+            scattered = ray(rec.p, (fuzz * random_unit_vector) + reflection_direction);
+            //if the fuzz happens to be beneath the surface, dot product can be negative
+            return (dot(scattered, rec.normal) > 0);
         }
     private:
         color albedo;
+        double fuzz;
 };

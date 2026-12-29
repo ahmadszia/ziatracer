@@ -79,8 +79,9 @@ class camera {
                 // vec3 direction = random_on_hemisphere(rec.normal);
                 ray scattered;
                 color attenuation;
-                rec.mat->scatter(r, rec, attenuation, scattered);
-                return attenuation * ray_color(scattered, depth - 1, world);
+                if (rec.mat->scatter(r, rec, attenuation, scattered))
+                    return attenuation * ray_color(scattered, depth - 1, world);
+                return (0, 0, 0);
             }
             auto unit_direction = unit_vector(r.direction());
             //the unit vector will have a y value between -1 and 1
