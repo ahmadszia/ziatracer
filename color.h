@@ -4,10 +4,17 @@
 using color = vec3;
 //need the code to be slighlty nicer and not stare at vec3 at all times
 
+inline double linear_to_gamma(double linear_component) {
+    if (linear_component > 0) {
+        return std::sqrt(linear_component);
+    }
+    return 0;
+}
 void write_color(std::ostream& out, const color& pixel_color) {
-    double r = pixel_color.x();
-    double g = pixel_color.y();
-    double b = pixel_color.z();
+    double r = linear_to_gamma(pixel_color.x());
+    double g = linear_to_gamma(pixel_color.y());
+    double b = linear_to_gamma(pixel_color.z());
+
 
     static const interval intensity(0, 0.999);
 
