@@ -3,7 +3,9 @@
 class sphere : public hittable {
     //a sphere needs center, radius
     public:
-        sphere(const point3& center, double radius) : center(center), radius(std::fmax(0, radius)) {} 
+        sphere(const point3& center, double radius) : center(center), radius(std::fmax(0, radius)) {
+            //intialize a material pointer
+        } 
         //checking if a sphere has been hit
             bool hit(const ray& r, interval ray_t, hit_record& rec) const override {
                 /*
@@ -40,6 +42,7 @@ class sphere : public hittable {
                    }
                }
 
+               rec.mat = mat;
                rec.t = root;
                rec.p = r.at(rec.t);
                vec3 outward_normal = (rec.p - center) / radius;
@@ -50,4 +53,5 @@ class sphere : public hittable {
     private:
         point3 center;
         double radius;
+        shared_ptr<material> mat;
 };

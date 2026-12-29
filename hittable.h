@@ -1,11 +1,12 @@
 #pragma once
-
+class material;
 class hit_record {
     public:
         double t; //t for the vector line
         point3 p; //the point where line collides
         vec3 normal; //the normal
         bool front_face;
+        shared_ptr<material> mat;
 
         void set_face_normal(const ray &r, const vec3 &outward_normal) {
             front_face = dot(r.direction(), outward_normal) < 0;

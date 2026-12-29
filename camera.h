@@ -86,7 +86,7 @@ class camera {
             auto a = 0.5 * (unit_direction.y() + 1.0); //noting the progress in y axis
             //will be blending from a white to a blue
             auto starting_color = color(1.0, 1.0, 1.0);
-            auto ending_color = color(0.0, 0.0, 1.0);
+            auto ending_color = color(0.5, 0.7, 1.0);
             return starting_color + a * (ending_color - starting_color);
         }
 
