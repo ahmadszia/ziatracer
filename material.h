@@ -26,3 +26,16 @@ class lambertian: public material {
         color albedo;
 
 };
+
+class metal: public material {
+    public: 
+        metal(const color& albedo) : albedo(albedo) {}
+        bool scatter(const ray& ray_in, const hit_record& rec, color& attenuation, ray& scattered) const override{
+            auto reflection_direction = reflect(ray_in.direction, rec.normal);
+            attenuation = albedo;
+            scattered = ray(rec.p, reflection_direction);
+            return true;
+        }
+    private:
+        color albedo;
+};
