@@ -47,6 +47,16 @@ struct vec3 {
         return std::sqrt(length_squared());
     }
 
+
+    static vec3 random() {
+        return vec3(random_double(), random_double(), random_double());
+    }
+    static vec3 random(double min, double max) {
+        vec3 v;
+        for (int i = 0; i < 3; i++) v.e[i] = random_double(min, max);
+        return v;
+    }
+
 };
 
 using point3 = vec3;
@@ -100,4 +110,22 @@ vec3 cross(vec3 a, vec3 b) {
 
 vec3 unit_vector(vec3 a) {
     return a / a.length();
+}
+
+
+vec3 random_unit_vector() {
+    //turns out in order to generate a trusly random unit vector,
+    //one must do them in a sphere and ignore everything outside
+    //to prevent over representation of certain vectors
+
+
+    //aand we also reject stuff around the center 1e-160
+    //cuz squaring it overflows to zero so messes it up
+    while (true) {
+        vec3 x = vec3::random(-1, 1);
+        double len = x.length_squared();
+        if (len > 1e-160 && len <= 1) {
+            return unit_vector(x);
+        }
+    }
 }
