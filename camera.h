@@ -9,6 +9,7 @@ class camera {
         double aspect_ratio = 16.0/9.0;
         int image_width = 400;
         int sample_per_pixel = 10;
+        int max_depth = 10; //10 bounces and give up
 
         void render(const hittable_list& world) {
             init();
@@ -19,7 +20,7 @@ class camera {
                     color pixel_color = color(0, 0, 0);
                     for (int sample = 0; sample < sample_per_pixel; sample++) {
                         ray r = generate_ray(i, j);
-                        pixel_color += ray_color(r, world);
+                        pixel_color += ray_color(r, max_depth, world);
                     }
                     pixel_color *= pixel_sample_scale;
                     write_color(cout, pixel_color);
@@ -69,12 +70,14 @@ class camera {
                 viewport_upper_left + 0.5 * (pixel_delta_u + pixel_delta_v);
         }
 
-        color ray_color(const ray& r, const hittable_list &world) {
+        color ray_color(const ray& r, int depth, const hittable_list &world) {
+
+            if (depth <= 0) return color(0, 0, 0);
             hit_record rec;
 
             if (world.hit(r, interval(0, infinity), rec)) {
                 vec3 direction = random_on_hemisphere(rec.normal);
-                return 0.5 * ray_color(ray(rec.p, direction), world);
+                return 0.5 * ray_color(ray(rec.p, direction), depth - 1, world);
             }
             auto unit_direction = unit_vector(r.direction());
             //the unit vector will have a y value between -1 and 1
