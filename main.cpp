@@ -9,6 +9,11 @@
 using namespace std;
 //using a function that given a ray, it will return the color
 
+
+//todo for anti alising:
+
+//generate x random pixels within the square up till half of the neighbouring pixels
+//in this range
 int main() {
 
     hittable_list world;

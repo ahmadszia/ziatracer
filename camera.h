@@ -8,6 +8,7 @@ class camera {
         //aka the +z axis is facing towards me and -z axis is facing towards the viewport
         double aspect_ratio = 16.0/9.0;
         int image_width = 400;
+        int sample_per_pixel = 10;
 
         void render(const hittable_list& world) {
             init();
@@ -15,10 +16,12 @@ class camera {
             cout << "P3\n" << image_width << ' ' << image_height << "\n255\n";
             for (int j = 0; j < image_height; j++) {
                 for (int i = 0; i < image_width; i++) {
-                    auto pixel_center = pixel00_loc + i * pixel_delta_u + j * pixel_delta_v;
-                    auto ray_direction = pixel_center - camera_center;
-                    auto r =  ray(camera_center, ray_direction);
-                    color pixel_color = ray_color(r, world);
+                    color pixel_color = color(0, 0, 0);
+                    for (int sample = 0; sample < sample_per_pixel; sample++) {
+                        ray r = generate_ray(i, j);
+                        pixel_color += ray_color(r, world);
+                    }
+                    pixel_color *= pixel_sample_scale;
                     write_color(cout, pixel_color);
                 };
             };
@@ -38,8 +41,11 @@ class camera {
         vec3 pixel_delta_u;
         vec3 pixel_delta_v;
         point3 pixel00_loc;
+        double pixel_sample_scale;
 
         void init() {
+
+            pixel_sample_scale = 1.0 / sample_per_pixel;
             image_height = (double) image_width / aspect_ratio;
 
             viewport_width = 2.0;
@@ -77,5 +83,17 @@ class camera {
             auto starting_color = color(1.0, 1.0, 1.0);
             auto ending_color = color(0.0, 0.0, 1.0);
             return starting_color + a * (ending_color - starting_color);
+        }
+
+        ray generate_ray(int i, int j) {
+            //generate a ray in this radius with approximate coord
+                auto pixel_center = pixel00_loc + i * pixel_delta_u + j * pixel_delta_v;
+                double radius_u = pixel_delta_u.x() / 2.0;
+                double radius_v = pixel_delta_v.y() / 2.0;
+                //a random pixel in the region
+                
+
+                vec3 random_delta = vec3(random_double(-radius_u, radius_u), random_double(-radius_v, radius_v), 0);
+                return make_ray(camera_center, pixel_center + random_delta);
         }
 };
