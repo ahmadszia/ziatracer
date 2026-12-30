@@ -1,5 +1,7 @@
 #pragma once
 
+#include <cstdint>
+
 class camera {
     public:
 
@@ -19,6 +21,27 @@ class camera {
         double defocus_angle = 0; //variation of angle in disk
         double focus_dist = 10;
 
+        void render_frame(const hittable_list& world, uint32_t* pixels) {
+            init();
+
+            for (int j = 0; j < image_height; j++) {
+                for (int i = 0; i < image_width; i++) {
+                    color pixel_color = color(0, 0, 0);
+                    for (int sample = 0; sample < sample_per_pixel; sample++) {
+                        ray r = generate_ray(i, j);
+                        pixel_color += ray_color(r, max_depth, world);
+                    }
+                    pixel_color *= pixel_sample_scale;
+
+                    auto r = int(256 * interval(0.0, 0.999).clamp(linear_to_gamma(pixel_color.x())));
+                    auto g = int(256 * interval(0.0, 0.999).clamp(linear_to_gamma(pixel_color.y())));
+                    auto b = int(256 * interval(0.0, 0.999).clamp(linear_to_gamma(pixel_color.z())));
+                    pixels[j * image_width + i] = (uint32_t(r) << 16)
+                                                | (uint32_t(g) << 8)
+                                                | uint32_t(b);
+                }
+            }
+        }
 
         void render(const hittable_list& world) {
             init();
