@@ -36,25 +36,48 @@ int main() {
     // world.add(make_shared<sphere>(point3( 0.0,    0.0, -1.2),   0.5, material_center));
     // world.add(make_shared<sphere>(point3(-1.0,    0.0, -1.0),   0.5, material_left));
     // world.add(make_shared<sphere>(point3( 1.0,    0.0, -1.0),   0.5, material_right));
-      auto material_ground = make_shared<lambertian>(color(0.8, 0.8, 0.0));
-    auto material_center = make_shared<lambertian>(color(0.1, 0.2, 0.5));
-    auto material_left   = make_shared<dielectric>(1.50);
-    auto material_right  = make_shared<metal>(color(0.8, 0.6, 0.2), 1.0);
+    auto ground = make_shared<lambertian>(color(0.32, 0.31, 0.28));
+    auto glass = make_shared<dielectric>(1.50);
+    auto crystal = make_shared<dielectric>(1.70);
+    auto hollow_glass = make_shared<dielectric>(1.50);
+    auto gold = make_shared<metal>(color(0.83, 0.68, 0.35), 0.12);
+    auto copper = make_shared<metal>(color(0.72, 0.42, 0.25), 0.28);
+    auto chrome = make_shared<metal>(color(0.78, 0.82, 0.88), 0.03);
+    auto brushed_steel = make_shared<metal>(color(0.55, 0.58, 0.62), 0.42);
+    auto blue = make_shared<lambertian>(color(0.08, 0.22, 0.62));
+    auto red = make_shared<lambertian>(color(0.68, 0.10, 0.08));
 
-    world.add(make_shared<sphere>(point3( 0.0, -100.5, -1.0), 100.0, material_ground));
-    world.add(make_shared<sphere>(point3( 0.0,    0.0, -1.2),   0.5, material_center));
-    world.add(make_shared<sphere>(point3(-1.0,    0.0, -1.0),   0.5, material_left));
-    world.add(make_shared<sphere>(point3( 1.0,    0.0, -1.0),   0.5, material_right));
+    world.add(make_shared<sphere>(point3(0.0, -100.5, -1.0), 100.0, ground));
+
+    world.add(make_shared<sphere>(point3(-2.25, 0.75, -2.0), 0.75, gold));
+    world.add(make_shared<sphere>(point3(-0.85, 0.78, -2.2), 0.78, glass));
+    world.add(make_shared<sphere>(point3(0.75, 0.82, -2.35), 0.82, chrome));
+    world.add(make_shared<sphere>(point3(2.15, 0.65, -2.15), 0.65, copper));
+
+    world.add(make_shared<sphere>(point3(-1.65, 0.48, 0.15), 0.48, crystal));
+    world.add(make_shared<sphere>(point3(0.05, 0.52, -0.10), 0.52, brushed_steel));
+    world.add(make_shared<sphere>(point3(1.55, 0.42, 0.05), 0.42, blue));
+    world.add(make_shared<sphere>(point3(2.55, 0.32, 0.35), 0.32, red));
+
+    world.add(make_shared<sphere>(point3(-0.15, 0.72, -4.35), 0.72, hollow_glass));
+    world.add(make_shared<sphere>(point3(-0.15, 0.72, -4.35), -0.60, hollow_glass));
+
+    world.add(make_shared<sphere>(point3(-2.70, 0.23, -4.15), 0.23, chrome));
+    world.add(make_shared<sphere>(point3(-2.10, 0.18, -4.55), 0.18, red));
+    world.add(make_shared<sphere>(point3(1.15, 0.22, -4.85), 0.22, gold));
+    world.add(make_shared<sphere>(point3(2.15, 0.16, -5.35), 0.16, blue));
+    world.add(make_shared<sphere>(point3(3.05, 0.13, -5.75), 0.13, copper));
+
     camera cam; 
-    cam.image_width = 400;
-    cam.sample_per_pixel = 100;
+    cam.image_width = 800;
+    cam.sample_per_pixel = 150;
     cam.max_depth = 50;
 
 
-    cam.vfov = 20;
-    cam.lookfrom = point3(-2, 2, 1);
-    cam.lookat = point3(0, 0, -1);
-    cam.defocus_angle = 10;
-    cam.focus_dist = 3.4;
+    cam.vfov = 38;
+    cam.lookfrom = point3(0.0, 2.6, 6.2);
+    cam.lookat = point3(0.0, 0.45, -2.0);
+    cam.defocus_angle = 2.2;
+    cam.focus_dist = 8.5;
     cam.render(world);
 }
