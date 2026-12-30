@@ -51,8 +51,10 @@ int main() {
     cam.max_depth = 50;
 
 
-    cam.vfov = 90;
+    cam.vfov = 20;
     cam.lookfrom = point3(-2, 2, 1);
     cam.lookat = point3(0, 0, -1);
+    cam.defocus_angle = 10;
+    cam.focus_dist = 3.4;
     cam.render(world);
 }

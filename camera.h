@@ -16,6 +16,10 @@ class camera {
         point3 lookat = point3(0, 0, -1);
         vec3 vup = vec3(0, 1, 0);
 
+        double defocus_angle = 0; //variation of angle in disk
+        double focus_dist = 10;
+
+
         void render(const hittable_list& world) {
             init();
 
@@ -38,7 +42,6 @@ class camera {
 
         int image_height;
         double viewport_width;
-        double focal_length;
         double viewport_height;
         point3 camera_center;
         vec3 viewport_u;
@@ -50,15 +53,20 @@ class camera {
         double pixel_sample_scale;
         vec3 u, v, w;
 
+        vec3 defocus_disk_u;
+        vec3 defocus_disk_v;
+
+
+
         void init() {
 
             pixel_sample_scale = 1.0 / sample_per_pixel;
             image_height = (double) image_width / aspect_ratio;
             auto theta = degrees_to_radians(vfov);
 
-            focal_length = (lookfrom - lookat).length();
+            // focal_length = (lookfrom - lookat).length();
             auto h = std::tan(theta / 2.0);
-            viewport_height = 2 * h * focal_length;
+            viewport_height = 2 * h * focus_dist;
             viewport_width = viewport_height * ((double) image_width / image_height);
             camera_center = lookfrom;
 
@@ -71,7 +79,7 @@ class camera {
             viewport_v = viewport_height * -v;
 
             viewport_upper_left = camera_center
-                                - (focal_length * w)
+                                - (focus_dist * w)
                                 - viewport_u/2.0
                                 - viewport_v/2.0;
 
@@ -80,6 +88,10 @@ class camera {
 
             pixel00_loc =
                 viewport_upper_left + 0.5 * (pixel_delta_u + pixel_delta_v);
+
+            auto defocus_radius = focus_dist * std::tan(degrees_to_radians(defocus_angle / 2));
+            defocus_disk_u = u * defocus_radius;
+            defocus_disk_v = v * defocus_radius;
         }
 
         color ray_color(const ray& r, int depth, const hittable_list &world) {
@@ -115,8 +127,14 @@ class camera {
                 // double randomness_radius_v = 0.005;
                 //a random pixel in the region
                 
+                auto ray_origin = (defocus_angle <= 0) ? camera_center : defocus_disk_sample();
 
                 vec3 random_delta = vec3(random_double(-randomness_radius_u, randomness_radius_u), random_double(-randomness_radius_v, randomness_radius_v), 0);
-                return make_ray(camera_center, pixel_center + random_delta);
+                return make_ray(ray_origin, pixel_center + random_delta);
         }
+        point3 defocus_disk_sample() const {
+            // Returns a random point in the camera defocus disk.
+            auto p = random_in_unit_disk();
+            return camera_center + (p[0] * defocus_disk_u) + (p[1] * defocus_disk_v);
+    }
 };
