@@ -49,5 +49,10 @@ int main() {
     cam.image_width = 400;
     cam.sample_per_pixel = 100;
     cam.max_depth = 50;
+
+
+    cam.vfov = 90;
+    cam.lookfrom = point3(-2, 2, 1);
+    cam.lookat = point3(0, 0, -1);
     cam.render(world);
 }

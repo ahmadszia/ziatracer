@@ -12,6 +12,10 @@ class camera {
         int max_depth = 10; //10 bounces and give up
         double vfov = 90;
 
+        point3 lookfrom = point3(0, 0, 0);
+        point3 lookat = point3(0, 0, -1);
+        vec3 vup = vec3(0, 1, 0);
+
         void render(const hittable_list& world) {
             init();
 
@@ -44,6 +48,7 @@ class camera {
         vec3 pixel_delta_v;
         point3 pixel00_loc;
         double pixel_sample_scale;
+        vec3 u, v, w;
 
         void init() {
 
@@ -51,17 +56,22 @@ class camera {
             image_height = (double) image_width / aspect_ratio;
             auto theta = degrees_to_radians(vfov);
 
-            focal_length = 1.0;
+            focal_length = (lookfrom - lookat).length();
             auto h = std::tan(theta / 2.0);
             viewport_height = 2 * h * focal_length;
             viewport_width = viewport_height * ((double) image_width / image_height);
-            camera_center = point3(0, 0, 0);
+            camera_center = lookfrom;
 
-            viewport_u = vec3(viewport_width, 0, 0);
-            viewport_v = vec3(0, -viewport_height, 0);
+            w = unit_vector(lookfrom - lookat);
+            u = unit_vector(cross(w, vup));
+            v = cross(u, w);
+                                   
+
+            viewport_u = viewport_width * u;
+            viewport_v = viewport_height * -v;
 
             viewport_upper_left = camera_center
-                                - vec3(0, 0, focal_length)
+                                - (focal_length * w)
                                 - viewport_u/2.0
                                 - viewport_v/2.0;
 
