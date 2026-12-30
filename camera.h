@@ -81,7 +81,7 @@ class camera {
                 color attenuation;
                 if (rec.mat->scatter(r, rec, attenuation, scattered))
                     return attenuation * ray_color(scattered, depth - 1, world);
-                return (0, 0, 0);
+                return color(0, 0, 0);
             }
             auto unit_direction = unit_vector(r.direction());
             //the unit vector will have a y value between -1 and 1
